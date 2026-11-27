@@ -1,43 +1,37 @@
 # HGCNN-LSTM: A Data-driven Approach for Cyber Attack Detection in Cyber-Physical Systems
 
-## Introduction
-HGCNN-LSTM is a data-driven approach designed for the detection of cyber attacks in Cyber-Physical Systems (CPS). This project leverages the strengths of both Graph Convolutional Neural Networks (GCNN) and Long Short-Term Memory (LSTM) networks to accurately identify and mitigate potential threats in CPS environments.
+Research notebooks for detecting cyber attacks in cyber-physical systems (CPS), using the
+[SWaT](https://itrust.sutd.edu.sg/itrust-labs_datasets/dataset_info/) (Secure Water Treatment) attack dataset. The
+notebooks build and compare convolutional, LSTM and hybrid CNN-LSTM models for the work named HGCNN-LSTM.
 
-## Features
-- Combines GCNN and LSTM for robust cyber attack detection
-- High accuracy and low false positive rate
-- Suitable for a variety of CPS applications
-- Scalable and easy to deploy
+## Notebooks
 
-## Installation
-To install the dependencies for HGCNN-LSTM, follow these steps:
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/AbiXnash/HGCNN-LSTM-A-Data-driven-Approach-for-Cyber-Attack-Detection-in-Cyber-Physical-Systems.git
-   ```
-2. Navigate to the project directory:
-   ```sh
-   cd HGCNN-LSTM-A-Data-driven-Approach-for-Cyber-Attack-Detection-in-Cyber-Physical-Systems
-   ```
-3. Install the required dependencies:
-   ```sh
-   pip install -r requirements.txt
-   ```
+| Notebook | What it does | Saved result |
+|----------|--------------|--------------|
+| `SWAT_CNN.ipynb` | 1-D CNN classifier | accuracy 0.994, F-score 0.994 |
+| `SWAT_LSTM.ipynb` | LSTM classifier | |
+| `SWAT1.ipynb` | Hybrid Conv1D + LSTM, with oversampling for the attack class | test accuracy 0.96 |
+| `SWAT_Final.ipynb` | Final hybrid Conv1D + MaxPooling + LSTM model and evaluation | |
 
-## Usage
-To run the Jupyter notebooks, use the following command:
-```sh
+All of them use Keras / TensorFlow, scikit-learn and imbalanced-learn, and plot training curves and confusion
+matrices.
+
+## Data
+
+`SWaT_Dataset_Attack_v0.csv` isn't included. SWaT is available on request from
+[iTrust, SUTD](https://itrust.sutd.edu.sg/itrust-labs_datasets/). The notebooks read it from Google Drive
+(`/content/drive/MyDrive/...`) in Colab.
+
+## Run it
+
+Open a notebook in [Google Colab](https://colab.research.google.com/), put the CSV in your Drive at the path the
+notebook reads (or change the path), and run the cells. Locally:
+
+```bash
+pip install tensorflow keras pandas numpy scikit-learn imbalanced-learn matplotlib seaborn jupyter
 jupyter notebook
 ```
-Open the desired `.ipynb` file in your browser to explore and run the code.
 
-## Contribution
-Contributions are welcome! Please follow these steps to contribute:
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-branch`).
-3. Make your changes and commit them (`git commit -m 'Add new feature'`).
-4. Push to the branch (`git push origin feature-branch`).
-5. Open a pull request.
+## Licence
 
-## License
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
+MIT, see [LICENSE](LICENSE).
